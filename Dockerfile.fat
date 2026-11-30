@@ -1,0 +1,15 @@
+
+# ===== Single-stage build: FAT IMAGE =====
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy toàn bộ source code
+COPY app/ .
+
+# Cài cả dependencies cần thiết
+RUN npm install
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
